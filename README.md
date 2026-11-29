@@ -200,7 +200,3 @@ Locally it uses Hardhat account 5, which gets ORACLE_ROLE in the deploy script. 
 For Amoy set `RPC_URL` to the Amoy RPC and `ORACLE_KEY` to the oracle key from the root `.env`.
 
 Put them in `oracle/.env` (gitignored) and run `node --env-file=.env oracle.js 1`.
-
-## License
-
-MIT
