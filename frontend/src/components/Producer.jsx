@@ -13,7 +13,7 @@ function Producer({ contract }) {
   }, [contract]);
 
   function register() {
-    send(setMsg, () => contract.registerProduct(batch, cid, typeId));
+    send(setMsg, (o) => contract.registerProduct(batch, cid, typeId, o));
   }
 
   return (

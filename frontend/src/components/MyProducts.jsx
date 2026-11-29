@@ -22,15 +22,15 @@ function MyProducts({ contract, account, roles }) {
   }, [contract]);
 
   async function ship(id) {
-    if (await send(setMsg, () => contract.transferCustody(id, to))) load();
+    if (await send(setMsg, (o) => contract.transferCustody(id, to, o))) load();
   }
 
   async function receive(id) {
-    if (await send(setMsg, () => contract.updateStatus(id, 2))) load();
+    if (await send(setMsg, (o) => contract.updateStatus(id, 2, o))) load();
   }
 
   async function deliver(id) {
-    if (await send(setMsg, () => contract.updateStatus(id, 3))) load();
+    if (await send(setMsg, (o) => contract.updateStatus(id, 3, o))) load();
   }
 
   return (

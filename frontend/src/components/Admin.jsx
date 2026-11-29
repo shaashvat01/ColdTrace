@@ -11,16 +11,16 @@ function Admin({ contract }) {
   const [msg, setMsg] = useState("");
 
   function grant() {
-    send(setMsg, () => contract.grantRole(ethers.id(role + "_ROLE"), addr));
+    send(setMsg, (o) => contract.grantRole(ethers.id(role + "_ROLE"), addr, o));
   }
 
   function revoke() {
-    send(setMsg, () => contract.revokeRole(ethers.id(role + "_ROLE"), addr));
+    send(setMsg, (o) => contract.revokeRole(ethers.id(role + "_ROLE"), addr, o));
   }
 
   // user types degrees, contract wants tenths
   function addType() {
-    send(setMsg, () => contract.addProductType(name, Math.round(min * 10), Math.round(max * 10)));
+    send(setMsg, (o) => contract.addProductType(name, Math.round(min * 10), Math.round(max * 10), o));
   }
 
   return (

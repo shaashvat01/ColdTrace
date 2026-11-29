@@ -24,7 +24,7 @@ function AddDoc({ contract }) {
       }
     }
     if (!fileCid) return setMsg("Enter a CID");
-    send(setMsg, () => contract.attachDocument(id, type, fileCid, hash));
+    send(setMsg, (o) => contract.attachDocument(id, type, fileCid, hash, o));
   }
 
   return (

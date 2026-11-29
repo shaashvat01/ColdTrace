@@ -78,11 +78,21 @@ export async function getReadings(contract, id) {
   return all.map((l) => l.args);
 }
 
+// polygon rejects tips under 25 gwei and metamask often picks less, so we set the fee ourselves
+async function fees() {
+  const provider = new ethers.JsonRpcProvider(info.rpc);
+  const block = await provider.getBlock("latest");
+  const data = await provider.getFeeData();
+  let tip = data.maxPriorityFeePerGas || 0n;
+  if (tip < ethers.parseUnits("30", "gwei")) tip = ethers.parseUnits("30", "gwei");
+  return { maxPriorityFeePerGas: tip, maxFeePerGas: block.baseFeePerGas * 2n + tip };
+}
+
 // sends a tx and shows progress in the message box
 export async function send(setMsg, call) {
   try {
     setMsg("Confirm in MetaMask...");
-    const tx = await call();
+    const tx = await call(await fees());
     setMsg("Pending " + tx.hash);
     await tx.wait();
     setMsg("Done: " + tx.hash);

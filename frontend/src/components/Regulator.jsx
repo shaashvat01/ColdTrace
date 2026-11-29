@@ -7,11 +7,11 @@ function Regulator({ contract }) {
   const [msg, setMsg] = useState("");
 
   function certify() {
-    send(setMsg, () => contract.certify(id));
+    send(setMsg, (o) => contract.certify(id, o));
   }
 
   function recall() {
-    send(setMsg, () => contract.recall(id, reason));
+    send(setMsg, (o) => contract.recall(id, reason, o));
   }
 
   return (
