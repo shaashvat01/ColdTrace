@@ -201,14 +201,6 @@ For Amoy set `RPC_URL` to the Amoy RPC and `ORACLE_KEY` to the oracle key from t
 
 Put them in `oracle/.env` (gitignored) and run `node --env-file=.env oracle.js 1`.
 
-## Team
-
-- Huaiyuan Yao: smart contract
-- Hanyang Chen: testing and deployment
-- Shaashvat Mittal: front end
-- Jatin Kumar Reddimalla: oracle and storage
-- Zichen Zhao: report and coordination
-
 ## License
 
 MIT
